@@ -1,9 +1,10 @@
-import { LeafletMap, TileLayer } from 'leaflet';
+import { LeafletMap, TileLayer, FullscreenControl } from 'leaflet';
 import { translate, addLocale, getLocales, setLocale } from 'leaflet.translations';
+import LocaleSelectControl from 'locale-select/leaflet';
 import LocaleSelectElement from 'locale-select';
 
 export default function exampleApp (mapID = 'map') {
-  customElements.define('locale-select', LocaleSelectElement);
+  // customElements.define('locale-select', LocaleSelectElement);
 
   const params = new URLSearchParams(location.search);
   const locale = params.get('locale') ?? 'en';
@@ -27,8 +28,11 @@ export default function exampleApp (mapID = 'map') {
   })
   .addTo(map);
 
-  // A hack!
-  map.attributionControl._container.dir = 'ltr';
+  new FullscreenControl().addTo(map);
+
+  new LocaleSelectControl().addTo(map);
+
+  // Was: map.attributionControl._container.dir = 'ltr';
 
   console.debug('Map:', map);
 

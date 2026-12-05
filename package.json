@@ -2,6 +2,8 @@
   "name": "locale-select",
   "type": "module",
   "exports": {
-    ".": "./src/LocaleSwitchElement.js"
+    ".": "./src/LocaleSwitchElement.js",
+    "./leaflet": "./src/leaflet/LocaleSelectControlPlugin.js"
+    "./style.css": "./src/locale-select.css"
   }
 }

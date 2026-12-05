@@ -1,3 +1,7 @@
+/*
+  Right-to-Left styles for Leaflet maps.
+*/
+
 :dir(rtl),
 /* [ dir = rtl ], */
 .leaflet-dir-rtl {
@@ -21,5 +25,10 @@
       margin-left: 0;
       margin-right: 10px;
     }
+  }
+
+  /* Ensure the Ukraine flag stays with the Leaflet link. */
+  .leaflet-control-attribution {
+    direction: ltr;
   }
 }

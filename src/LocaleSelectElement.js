@@ -11,8 +11,11 @@ const { HTMLElement } = window;
  */
 export default class LocaleSelectElement extends HTMLElement {
   #defaultLabel = 'Choose language';
+  #button;
+  #popover;
 
   get #localeList () { return localeList; }
+  get #noShadow () { return this.hasAttribute('noshadow'); }
   get #queryParam () { return this.getAttribute('query-param') ?? 'locale'; }
   get #path () { return this.getAttribute('path') ?? ''; }
 
@@ -21,13 +24,16 @@ export default class LocaleSelectElement extends HTMLElement {
 
   constructor () {
     super();
-
-    const root = this.attachShadow({ mode: 'open' });
+    const root = this.#noShadow ? this : this.attachShadow({ mode: 'open' });
     const { style, button, nav } = this.#createElements();
     root.appendChild(style);
     root.appendChild(button);
     root.appendChild(nav);
     console.debug('locale-select:', [this]);
+  }
+
+  toggle () {
+    return this.#popover.togglePopover(this.#button);
   }
 
   #createListItem (locale) {
@@ -76,6 +82,9 @@ export default class LocaleSelectElement extends HTMLElement {
     button.appendChild(slot);
     nav.appendChild(list);
 
+    this.#button = button;
+    this.#popover = nav;
+
     return { style, button, nav };
   }
 
@@ -93,6 +102,9 @@ export default class LocaleSelectElement extends HTMLElement {
   }
 
   #createStyleSheet () {
+    if (this.#noShadow) {
+      return document.createElement('no-style');
+    }
     const style = document.createElement('style');
     style.textContent = `
   button {
